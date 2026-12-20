@@ -6,6 +6,16 @@ from branca.colormap import LinearColormap
 
 # Focus map on this initial location
 INIT_LOCATION = [47.3769, 8.5417]  # Zurich, Switzerland
+ESRI_TILES = (
+    "https://server.arcgisonline.com/ArcGIS/rest/services/"
+    "World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+)
+ESRI_ATTRIBUTION = (
+    "Tiles &copy; Esri - Sources: Esri, HERE, Garmin, Intermap, "
+    "increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, "
+    "Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), "
+    "&copy; OpenStreetMap contributors, and the GIS User Community"
+)
 
 def format_duration(seconds):
     hours = int(seconds // 3600)
@@ -94,7 +104,12 @@ colormap = LinearColormap(
 )
 
 # Create map
-m = folium.Map(location=INIT_LOCATION, zoom_start=12)
+m = folium.Map(
+    location=INIT_LOCATION,
+    zoom_start=12,
+    tiles=ESRI_TILES,
+    attr=ESRI_ATTRIBUTION,
+)
 
 # Create layer groups by year
 year_layers = {}

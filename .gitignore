@@ -1,3 +1,4 @@
 login.ini
 gpx_files/
 *.html
+.vscode/settings.json
